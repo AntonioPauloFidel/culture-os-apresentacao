@@ -1,30 +1,33 @@
 # Apresentação Final — Culture OS
 
-Apresentação interativa em HTML (19 slides full-bleed) da entrega final do **Culture OS** (BitStudioLabs · Desenvolvimento de Sistemas · ULBRA Palmas 2026/2), cobrindo os 3 blocos da banca (**Produto com 4 telas clicáveis simulando o sistema**, **Processo** e **Uso Responsável de IA**).
+Apresentação interativa em HTML/CSS/JS (**20 slides full-bleed**, estética editorial inspirada em Linear/Stripe/Vercel) da entrega final do **Culture OS** (BitStudioLabs · Desenvolvimento de Sistemas · ULBRA Palmas 2026/2).
+
+Consolida integralmente o roteiro oficial da banca (**1. Produto**, **2. Processo** e **3. Uso Responsável de IA e Domínio Individual**) e as contribuições reais dos 4 integrantes (**Antonio Paulo**, **Euclides Neto**, **Gabriela Reis** e **Sávio Junior**).
+
+## Destaques
+
+- **Arquitetura modular limpa:** `index.html` + `styles.css` + `app.js` + `api/feedback.js` (deploy estático zero-config na Vercel).
+- **4 Telas Interativas Clicáveis:**
+  1. **Visão Geral + Assistente de IA (Groq + LGPD) + Painel Aparência** (6 paletas + claro/escuro + raio-X de pseudonimização + toggle Groq Offline).
+  2. **Matriz 9-Box + Hierarquia + Avaliação 360° (Anonimato < 2 pares) + PDCA** (alternância RH vs. Gestora + alerta de incongruência).
+  3. **Workbench de 4 Módulos:** Metas com aceite digital, Documentação (`pgvector` + aprovação em 2 níveis), Presença Admin (API GET + CSV) e Turnover com análise agregada (0 PII).
+  4. **Caminho de Erro Obrigatório:** simulador interativo de `HTTP 429` (força bruta), `HTTP 403` (RBAC/hierarquia), falha parcial na Visão Geral e fallback Groq Offline.
+- **Exploração Interativa de Processo e IA:** diagrama de arquitetura clicável, 3 casos reais de *Quando a IA Errou* (Antonio, Sávio e Gabriela) e alternador de PRs reais com checklist da DoD.
+- **Modo Apresentador:** cronômetro ao vivo no HUD, roteiro de fala por slide (`N`), mapa geral (`G`), tela cheia (`F`), exportação PDF 16:9 (`P`) e painel de sugestões via GitHub Issues (`O`).
 
 ## Deploy na Vercel
 
-1. Acesse [vercel.com/new](https://vercel.com/new) e importe o repositório `AntonioPauloFidel/culture-os-apresentacao`.
-2. Mantenha **Framework Preset: Other** (site estático com `index.html` na raiz) e clique em **Deploy**.
+1. Acesse [vercel.com/new](https://vercel.com/new) e importe `AntonioPauloFidel/culture-os-apresentacao`.
+2. Mantenha **Framework Preset: Other** e clique em **Deploy**.
+3. *(Opcional)* Adicione `GITHUB_TOKEN` (permissão *Issues: Read & Write*) para que [`api/feedback.js`](api/feedback.js) grave sugestões em 1 clique. Sem o token, o painel abre a Issue preenchida direto no GitHub.
 
-## Como funcionam as sugestões de melhoria dos colegas
-
-A apresentação inclui um painel **"Sugerir melhoria"** (botão no canto inferior direito ou tecla `O`) com duas abas:
-
-- **Enviar melhoria:** o colega escolhe o nome (`Sávio`, `Gabriela`, `Euclides` ou `Outro`), o slide atual já vem preenchido automaticamente, seleciona a categoria e escreve a melhoria.
-- **Melhorias recebidas:** lista ao vivo todas as sugestões registradas nas **Issues** deste repositório (`label: feedback`), com filtro por slide e botão **Copiar tudo em Markdown**.
-
-### Dois modos de envio
-- **Sem nenhuma configuração extra (funciona na hora):** ao clicar em *Enviar melhoria*, abre a Issue já preenchida neste repositório (o colega só clica em *Create* no GitHub e a sugestão aparece imediatamente para todos).
-- **Envio direto em 1 clique sem abrir o GitHub (opcional):** crie um *Fine-grained Personal Access Token* no GitHub com permissão **Issues: Read & Write** apenas neste repositório e adicione na Vercel como variável de ambiente `GITHUB_TOKEN`. A função serverless em [`api/feedback.js`](api/feedback.js) passa a gravar a issue automaticamente em segundo plano.
-
-## Atalhos de apresentação
+## Atalhos de teclado
 
 | Tecla | Ação |
 |---|---|
-| `←` / `→` ou `Espaço` | Navegar entre slides |
-| `O` | Abrir/fechar painel de sugestões dos colegas |
+| `←` / `→` ou `Espaço` | Navegar entre os 20 slides |
 | `N` | Exibir/ocultar roteiro de fala do apresentador |
-| `G` | Mapa geral dos 19 slides |
+| `G` | Mapa geral dos 20 slides |
 | `F` | Tela cheia |
 | `P` | Exportar em PDF (paisagem 16:9) |
+| `O` | Abrir/fechar painel de sugestões da equipe |
