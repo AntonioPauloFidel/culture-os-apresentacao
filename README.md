@@ -13,7 +13,8 @@ Consolida integralmente o roteiro oficial da banca (**1. Produto**, **2. Process
   3. **Workbench de 4 Módulos:** Metas com aceite digital, Documentação (`pgvector` + aprovação em 2 níveis), Presença Admin (API GET + CSV) e Turnover com análise agregada (0 PII).
   4. **Caminho de Erro Obrigatório:** simulador interativo de `HTTP 429` (força bruta), `HTTP 403` (RBAC/hierarquia), falha parcial na Visão Geral e fallback Groq Offline.
 - **Exploração Interativa de Processo e IA:** diagrama de arquitetura clicável, 3 casos reais de *Quando a IA Errou* (Antonio, Sávio e Gabriela) e alternador de PRs reais com checklist da DoD.
-- **Modo Apresentador:** cronômetro ao vivo no HUD, roteiro de fala por slide (`N`), mapa geral (`G`), tela cheia (`F`), exportação PDF 16:9 (`P`) e painel de sugestões via GitHub Issues (`O`).
+- **Dois modos em 1 clique (Capa e HUD):** **Apresentação Completa (20 slides)** para a banca técnica ou **Modo Pitch (7 slides)** para apresentação enxuta de ~5 minutos.
+- **Navegação & Recursos:** mapa geral (`G`), tela cheia (`F`), exportação PDF 16:9 (`P`) e painel de sugestões via GitHub Issues (`O`).
 
 ## Deploy na Vercel
 
@@ -26,7 +27,6 @@ Consolida integralmente o roteiro oficial da banca (**1. Produto**, **2. Process
 | Tecla | Ação |
 |---|---|
 | `←` / `→` ou `Espaço` | Navegar entre os 20 slides |
-| `N` | Exibir/ocultar roteiro de fala do apresentador |
 | `G` | Mapa geral dos 20 slides |
 | `F` | Tela cheia |
 | `P` | Exportar em PDF (paisagem 16:9) |

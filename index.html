@@ -20,7 +20,7 @@
   <main class="deck" id="deck" aria-live="polite">
 
     <!-- ==================== SLIDE 01 · CAPA HERO ==================== -->
-    <section class="slide slide--hero is-active" data-block="Capa" data-title="Culture OS — Entrega Final">
+    <section class="slide slide--hero is-active" data-block="Capa" data-title="Culture OS — Entrega Final" data-pitch="true" data-pitch-time="0:30">
       <div class="slide__inner" style="justify-content: space-between;">
         <div class="slide__meta st1">
           <div style="display:flex; align-items:center; gap:12px;">
@@ -45,9 +45,9 @@
             Produto, processo e uso responsável de IA — como unificamos os <strong style="color:#fff;">4 pilares</strong> de gestão de pessoas, <strong style="color:var(--lime);">9-Box explicável</strong>, <strong style="color:#fff;">Turnover</strong> e <strong style="color:#fff;">IA com LGPD nativa</strong>.
           </p>
           <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:4px;">
-            <button class="btn btn--primary" onclick="goTo(1)">Iniciar Apresentação →</button>
-            <button class="btn btn--ghost" onclick="goTo(3)">Ir direto à Demo Interativa (4 telas)</button>
-            <a class="btn btn--ghost" href="https://github.com/BitStudioLabs/culture-os" target="_blank" rel="noopener">github.com/BitStudioLabs/culture-os ↗</a>
+            <button class="btn btn--primary" onclick="startMode('full')">Apresentação Completa (20 slides) →</button>
+            <button class="btn btn--ghost" style="border-color:var(--border-lime); color:var(--lime);" onclick="startMode('pitch')">⚡ Modo Pitch (7 slides)</button>
+            <a class="btn btn--ghost" href="https://github.com/BitStudioLabs/culture-os" target="_blank" rel="noopener">GitHub ↗</a>
           </div>
         </div>
 
@@ -66,7 +66,7 @@
           </div>
           <div class="card" style="padding:14px 16px;">
             <div class="card__kicker">Equipe BitStudioLabs</div>
-            <div style="font-size:12.5px; line-height:1.5; color:var(--ink-light-2);">
+            <div style="font-size:14.5px; line-height:1.5; color:var(--ink-light-2);">
               <strong style="color:#fff;">Antonio Paulo</strong> · <strong style="color:#fff;">Euclides Neto</strong><br/>
               <strong style="color:#fff;">Gabriela Reis</strong> · <strong style="color:#fff;">Sávio Junior</strong>
             </div>
@@ -76,7 +76,7 @@
     </section>
 
     <!-- ==================== SLIDE 02 · 1.1 PROBLEMA E VALOR ==================== -->
-    <section class="slide slide--light" data-block="1. Produto" data-title="1.1 Problema, Usuário e Valor">
+    <section class="slide slide--light" data-block="1. Produto" data-title="1.1 Problema, Usuário e Valor" data-pitch="true" data-pitch-time="0:45">
       <div class="slide__inner">
         <div class="slide__meta st1">
           <span class="eyebrow"><span class="eyebrow__dot"></span>Bloco 1 · Produto · 1.1 Problema e Valor</span>
@@ -95,7 +95,7 @@
             <p class="card__body">
               Usam o produto no acompanhamento mensal (presença, metas, POPs) e nos ciclos trimestrais/semestrais (Avaliação 360°, 9-Box, PDCA e Turnover).
             </p>
-            <div style="margin-top:auto; padding-top:8px; border-top:1px solid var(--border-light); font-size:12px; color:var(--ink-dark-muted);">
+            <div style="margin-top:auto; padding-top:8px; border-top:1px solid var(--border-light); font-size:14px; color:var(--ink-dark-muted);">
               <strong>Como resolve hoje:</strong> planilhas de ponto, formulários soltos para 360°, documentos em pastas sem aprovação e reuniões subjetivas de calibração.
             </div>
           </div>
@@ -106,7 +106,7 @@
             <p class="card__body">
               Horas perdidas consolidando dados de fontes desconexas; metas contestadas por falta de aceite formal; desligamentos registrados apenas como "inativo" sem saber o motivo ou a área afetada.
             </p>
-            <div style="margin-top:auto; padding-top:8px; border-top:1px solid var(--border-light); font-size:12px; color:var(--ink-dark-muted);">
+            <div style="margin-top:auto; padding-top:8px; border-top:1px solid var(--border-light); font-size:14px; color:var(--ink-dark-muted);">
               <strong>Risco LGPD:</strong> CPF e notas individuais circulando em arquivos sem controle hierárquico nem regra de anonimato.
             </div>
           </div>
@@ -117,7 +117,7 @@
             <p class="card__body">
               Reúne os 4 pilares numa plataforma única com <strong>fórmula transparente</strong> no 9-Box, <strong>aceite digital</strong> nas metas, <strong>anonimato garantido</strong> na 360° (< 2 pares oculto), <strong>RBAC + hierarquia</strong> na API e IA que <strong>nunca recebe nomes reais ou PII</strong>.
             </p>
-            <div style="margin-top:auto; padding-top:8px; border-top:1px solid rgba(4,120,87,0.2); font-size:12px; color:var(--emerald-deep); font-weight:600;">
+            <div style="margin-top:auto; padding-top:8px; border-top:1px solid rgba(4,120,87,0.2); font-size:14px; color:var(--emerald-deep); font-weight:600;">
               Resultado: 1 tela de decisão para gestores e RH com trilha completa de auditoria.
             </div>
           </div>
@@ -126,7 +126,7 @@
     </section>
 
     <!-- ==================== SLIDE 03 · 1.1 OS 4 PILARES & 9-BOX ==================== -->
-    <section class="slide slide--dark" data-block="1. Produto" data-title="Os 4 Pilares e a Fórmula do 9-Box">
+    <section class="slide slide--dark" data-block="1. Produto" data-title="Os 4 Pilares e a Fórmula do 9-Box" data-pitch="true" data-pitch-time="0:45">
       <div class="slide__inner">
         <div class="slide__meta st1">
           <span class="eyebrow"><span class="eyebrow__dot"></span>Bloco 1 · Produto · Modelo de Negócio</span>
@@ -143,32 +143,32 @@
             <span class="pill pill--sky">Pilar 1</span>
             <h3 class="card__title">Presença e Disciplina</h3>
             <p class="card__body">Faltas e atrasos lançados pelo RH, importados via CSV/XLSX sem duplicidade ou sincronizados via API externa (30 min).</p>
-            <div class="mono" style="font-size:11px; color:var(--ink-light-muted); margin-top:auto;">/presenca · /lancar · /admin</div>
+            <div class="mono" style="font-size:13px; color:var(--ink-light-muted); margin-top:auto;">/presenca · /lancar · /admin</div>
           </div>
           <div class="card">
             <span class="pill pill--lime">Pilar 2</span>
             <h3 class="card__title">Metas e OKRs</h3>
             <p class="card__body">Aceite digital obrigatório com trilha de auditoria. Progresso informado pelo colaborador só entra no P2 após aprovação do gestor.</p>
-            <div class="mono" style="font-size:11px; color:var(--ink-light-muted); margin-top:auto;">/goals · /cadastrar · /aprovacoes</div>
+            <div class="mono" style="font-size:13px; color:var(--ink-light-muted); margin-top:auto;">/goals · /cadastrar · /aprovacoes</div>
           </div>
           <div class="card">
             <span class="pill pill--violet">Pilar 3</span>
             <h3 class="card__title">Avaliação 360° + PDCA</h3>
             <p class="card__body">Likert 1–5 com pesos (Gestor 50%, Pares 30%, Auto 20%), anonimato (< 2 pares oculto) e plano de desenvolvimento PDCA.</p>
-            <div class="mono" style="font-size:11px; color:var(--ink-light-muted); margin-top:auto;">/assessments · /ciclos · /perguntas</div>
+            <div class="mono" style="font-size:13px; color:var(--ink-light-muted); margin-top:auto;">/assessments · /ciclos · /perguntas</div>
           </div>
           <div class="card">
             <span class="pill pill--ok">Pilar 4</span>
             <h3 class="card__title">Potencial e 9-Box</h3>
             <p class="card__body">Questionário da liderança (aprendizado, liderança, ambição) cruzado com o Desempenho + alerta de incongruência (&lt; 6 meses).</p>
-            <div class="mono" style="font-size:11px; color:var(--ink-light-muted); margin-top:auto;">/potencial · /nine-box</div>
+            <div class="mono" style="font-size:13px; color:var(--ink-light-muted); margin-top:auto;">/potencial · /nine-box</div>
           </div>
         </div>
 
         <div class="bento bento--2 st3">
           <div class="card card--accent">
             <span class="card__kicker">Fórmula Auditável do 9-Box</span>
-            <div class="mono" style="font-size:13.5px; line-height:1.7; color:#fff;">
+            <div class="mono" style="font-size:15px; line-height:1.7; color:#fff;">
               <strong style="color:var(--lime);">Eixo X (Desempenho)</strong> = 60% Metas aceitas (máx. 100%) + 40% 360° − 5 pts/falta inj. (12m, teto −20)<br/>
               <strong style="color:var(--emerald);">Eixo Y (Potencial)</strong> = média(aprendizado, liderança, ambição) convertida para 0–100
             </div>
@@ -192,7 +192,7 @@
     </section>
 
     <!-- ==================== SLIDE 04 · 1.2 DEMO INTERATIVA 1/4 ==================== -->
-    <section class="slide slide--dark" data-block="1. Produto" data-title="1.2 Demo 1/4 · Visão Geral, IA & Aparência">
+    <section class="slide slide--dark" data-block="1. Produto" data-title="1.2 Demo 1/4 · Visão Geral, IA & Aparência" data-pitch="true" data-pitch-time="1:00">
       <div class="slide__inner">
         <div class="slide__meta st1">
           <span class="eyebrow"><span class="eyebrow__dot"></span>1.2 Demo Interativa 1/4 · Visão Geral + Assistente IA + Aparência</span>
@@ -229,25 +229,25 @@
                 </div>
                 <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:4px;">
                   <div style="background:var(--sim-surface); padding:9px; border-radius:9px; border:1px solid var(--sim-border);">
-                    <div style="font-size:10px; color:var(--sim-muted);">METAS PENDENTES</div>
+                    <div style="font-size:14px; color:var(--sim-muted);">METAS PENDENTES</div>
                     <div style="font-size:20px; font-weight:800; color:var(--sim-accent);">2</div>
-                    <div style="font-size:10.5px; color:var(--sim-muted);">Progresso p/ aprovar</div>
+                    <div style="font-size:14.5px; color:var(--sim-muted);">Progresso p/ aprovar</div>
                   </div>
                   <div style="background:var(--sim-surface); padding:9px; border-radius:9px; border:1px solid var(--sim-border);">
-                    <div style="font-size:10px; color:var(--sim-muted);">DOCS P/ APROVAR</div>
+                    <div style="font-size:14px; color:var(--sim-muted);">DOCS P/ APROVAR</div>
                     <div style="font-size:20px; font-weight:800; color:var(--sim-accent);">1</div>
-                    <div style="font-size:10.5px; color:var(--sim-muted);">Checklist de deploy</div>
+                    <div style="font-size:14.5px; color:var(--sim-muted);">Checklist de deploy</div>
                   </div>
                   <div style="background:var(--sim-surface); padding:9px; border-radius:9px; border:1px solid var(--sim-border);">
-                    <div style="font-size:10px; color:var(--sim-muted);">9-BOX EQUIPE</div>
+                    <div style="font-size:14px; color:var(--sim-muted);">9-BOX EQUIPE</div>
                     <div style="font-size:20px; font-weight:800; color:var(--sim-accent);">78,4</div>
-                    <div style="font-size:10.5px; color:var(--sim-muted);">Média Eixo X</div>
+                    <div style="font-size:14.5px; color:var(--sim-muted);">Média Eixo X</div>
                   </div>
                 </div>
               </div>
 
               <div class="sim-card" style="flex:1;">
-                <div style="font-size:11px; font-family:var(--font-mono); color:var(--sim-muted); font-weight:700;">TESTE PERGUNTAS REAIS AO ASSISTENTE (CLIQUE):</div>
+                <div style="font-size:13px; font-family:var(--font-mono); color:var(--sim-muted); font-weight:700;">TESTE PERGUNTAS REAIS AO ASSISTENTE (CLIQUE):</div>
                 <div style="display:flex; flex-direction:column; gap:6px;">
                   <button class="nb-person is-selected" data-aiq="camila" onclick="runAiDemo('camila', this)">1. "Como está a Camila Nunes?" (Desempenho individual)</button>
                   <button class="nb-person" data-aiq="pedro" onclick="runAiDemo('pedro', this)">2. "O Pedro está com muitas faltas, o que a política diz?" (Mista + POP)</button>
@@ -261,11 +261,11 @@
             <div style="display:flex; flex-direction:column; gap:10px;">
               <div class="sim-card" style="flex:1;">
                 <div style="display:flex; justify-content:space-between; align-items:center;">
-                  <strong style="font-size:13.5px;">Painel "Perguntar à IA" · <span class="mono" style="font-size:11px;" id="aiIntentBadge">DESEMPENHO</span></strong>
-                  <span class="mono" style="font-size:10.5px; color:var(--sim-muted);" id="aiRouteBadge">Groq · 2,4 s</span>
+                  <strong style="font-size:15px;">Painel "Perguntar à IA" · <span class="mono" style="font-size:13px;" id="aiIntentBadge">DESEMPENHO</span></strong>
+                  <span class="mono" style="font-size:14.5px; color:var(--sim-muted);" id="aiRouteBadge">Groq · 2,4 s</span>
                 </div>
-                <div id="aiResponseBox" style="font-size:12.5px; line-height:1.55; padding:10px 12px; border-radius:10px; background:var(--sim-bg); border:1px solid var(--sim-border);"></div>
-                <div style="font-size:11px; color:var(--sim-muted); border-top:1px dashed var(--sim-border); padding-top:6px;">
+                <div id="aiResponseBox" style="font-size:14.5px; line-height:1.55; padding:10px 12px; border-radius:10px; background:var(--sim-bg); border:1px solid var(--sim-border);"></div>
+                <div style="font-size:13px; color:var(--sim-muted); border-top:1px dashed var(--sim-border); padding-top:6px;">
                   Aviso obrigatório (LGPD art. 20): <em>Resposta de apoio à conversa; não recomenda demissão, punição ou promoção.</em>
                 </div>
               </div>
@@ -275,7 +275,7 @@
                   <span>RAIO-X LGPD · O que sai do servidor (privacy.py)</span>
                   <span style="color:var(--lime);">0 PII enviado</span>
                 </div>
-                <pre id="aiPrivacyPayload" style="font-size:11px;"></pre>
+                <pre id="aiPrivacyPayload" style="font-size:13px;"></pre>
               </div>
             </div>
           </div>
@@ -284,7 +284,7 @@
     </section>
 
     <!-- ==================== SLIDE 05 · 1.2 DEMO INTERATIVA 2/4 ==================== -->
-    <section class="slide slide--light" data-block="1. Produto" data-title="1.2 Demo 2/4 · 9-Box, 360° & PDCA">
+    <section class="slide slide--light" data-block="1. Produto" data-title="1.2 Demo 2/4 · 9-Box, 360° & PDCA" data-pitch="true" data-pitch-time="0:50">
       <div class="slide__inner">
         <div class="slide__meta st1">
           <span class="eyebrow"><span class="eyebrow__dot"></span>1.2 Demo Interativa 2/4 · 9-Box, Hierarquia, 360° & PDCA</span>
@@ -306,12 +306,12 @@
 
           <div class="sim-body" style="grid-template-columns: 1.2fr 0.8fr;">
             <div style="display:flex; flex-direction:column; gap:8px;">
-              <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:10.5px; color:var(--sim-muted);">
+              <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:14.5px; color:var(--sim-muted);">
                 <span>↑ EIXO Y · POTENCIAL (Alto ≥75 · Médio 50–74,9 · Baixo &lt;50)</span>
                 <span id="nbCountLabel">Mostrando 6 perfis representativos</span>
               </div>
               <div class="ninebox-grid" id="nineBoxGrid"></div>
-              <div style="text-align:right; font-family:var(--font-mono); font-size:10.5px; color:var(--sim-muted);">EIXO X · DESEMPENHO (60% Metas + 40% 360° − Faltas) →</div>
+              <div style="text-align:right; font-family:var(--font-mono); font-size:14.5px; color:var(--sim-muted);">EIXO X · DESEMPENHO (60% Metas + 40% 360° − Faltas) →</div>
             </div>
 
             <div class="sim-card" id="nbDetailCard" style="justify-content:space-between;"></div>
@@ -459,8 +459,8 @@
           <div style="display:flex; flex-direction:column; gap:12px;">
             <div class="card card--accent" style="flex:1;">
               <span class="card__kicker">Fora do Escopo (Registrado na Spec)</span>
-              <p class="card__body" style="font-size:12.5px;">Documentado explicitamente em <span class="mono">README.md</span> e <span class="mono">docs/release_notes.md</span> (não apenas falado):</p>
-              <div style="display:flex; flex-direction:column; gap:8px; margin-top:4px; font-size:12.5px;">
+              <p class="card__body" style="font-size:14.5px;">Documentado explicitamente em <span class="mono">README.md</span> e <span class="mono">docs/release_notes.md</span> (não apenas falado):</p>
+              <div style="display:flex; flex-direction:column; gap:8px; margin-top:4px; font-size:14.5px;">
                 <div style="padding:8px 10px; border-radius:9px; background:rgba(255,255,255,0.04); border:1px solid var(--border-dark);">
                   <strong style="color:#fff;">1. Fluxo da Banca de Calibração de Rampa</strong><br/>
                   <span style="color:var(--ink-light-muted);">Motivo: <strong>prazo</strong>. A v1.0 entrega o gatilho de alerta no 9-Box e no sino (#248).</span>
@@ -481,7 +481,7 @@
     </section>
 
     <!-- ==================== SLIDE 09 · 1.4 ARQUITETURA & PAPEL DA IA ==================== -->
-    <section class="slide slide--light" data-block="1. Produto" data-title="1.4 Arquitetura Real & Papel da IA">
+    <section class="slide slide--light" data-block="1. Produto" data-title="1.4 Arquitetura Real & Papel da IA" data-pitch="true" data-pitch-time="0:45">
       <div class="slide__inner">
         <div class="slide__meta st1">
           <span class="eyebrow"><span class="eyebrow__dot"></span>1.4 Arquitetura Real · Clique nas Camadas</span>
@@ -495,32 +495,32 @@
           <button class="arch-node is-active" onclick="selectArch('front', this)" style="background:#fff; color:var(--ink-dark); border-color:var(--border-light-strong);">
             <span class="pill pill--sky">01 · Cliente</span>
             <strong>React 19 + Nginx</strong>
-            <span class="mono" style="font-size:11px; color:var(--ink-dark-muted);">SPA · :80</span>
+            <span class="mono" style="font-size:13px; color:var(--ink-dark-muted);">SPA · :80</span>
           </button>
           <button class="arch-node" onclick="selectArch('api', this)" style="background:#fff; color:var(--ink-dark); border-color:var(--border-light-strong);">
             <span class="pill pill--ok">02 · API</span>
             <strong>FastAPI (15 mód.)</strong>
-            <span class="mono" style="font-size:11px; color:var(--ink-dark-muted);">REST JWT · :8000</span>
+            <span class="mono" style="font-size:13px; color:var(--ink-dark-muted);">REST JWT · :8000</span>
           </button>
           <button class="arch-node" onclick="selectArch('pg', this)" style="background:#fff; color:var(--ink-dark); border-color:var(--border-light-strong);">
             <span class="pill pill--violet">03 · Dados</span>
             <strong>PostgreSQL + pgvector</strong>
-            <span class="mono" style="font-size:11px; color:var(--ink-dark-muted);">Vetores 768d · :5433</span>
+            <span class="mono" style="font-size:13px; color:var(--ink-dark-muted);">Vetores 768d · :5433</span>
           </button>
           <button class="arch-node" onclick="selectArch('mem', this)" style="background:#fff; color:var(--ink-dark); border-color:var(--border-light-strong);">
             <span class="pill pill--warn">04 · Memória</span>
             <strong>Redis + MongoDB</strong>
-            <span class="mono" style="font-size:11px; color:var(--ink-dark-muted);">:6379 / :27018</span>
+            <span class="mono" style="font-size:13px; color:var(--ink-dark-muted);">:6379 / :27018</span>
           </button>
           <button class="arch-node" onclick="selectArch('ai', this)" style="background:#fff; color:var(--ink-dark); border-color:var(--border-light-strong);">
             <span class="pill pill--lime" style="color:#166534; background:#dcfce7;">05 · IA</span>
             <strong>fastembed + Groq</strong>
-            <span class="mono" style="font-size:11px; color:var(--ink-dark-muted);">Local + Nuvem</span>
+            <span class="mono" style="font-size:13px; color:var(--ink-dark-muted);">Local + Nuvem</span>
           </button>
           <button class="arch-node" onclick="selectArch('ci', this)" style="background:#fff; color:var(--ink-dark); border-color:var(--border-light-strong);">
             <span class="pill pill--muted">06 · Infra/CI</span>
             <strong>Compose + Actions</strong>
-            <span class="mono" style="font-size:11px; color:var(--ink-dark-muted);">Mailpit :8025</span>
+            <span class="mono" style="font-size:13px; color:var(--ink-dark-muted);">Mailpit :8025</span>
           </button>
         </div>
 
@@ -528,7 +528,7 @@
           <div class="card card--emerald" id="archDetailBox"></div>
           <div class="card">
             <span class="card__kicker">Papel Explícito da IA no Produto (Obrigatório 1.4)</span>
-            <div style="display:flex; flex-direction:column; gap:8px; font-size:12.5px; color:var(--ink-dark-2);">
+            <div style="display:flex; flex-direction:column; gap:8px; font-size:14.5px; color:var(--ink-dark-2);">
               <div><strong style="color:var(--ink-dark);">• LLM (Groq Cloud):</strong> <span class="mono">openai/gpt-oss-20b</span> (classificação JSON strict) + <span class="mono">openai/gpt-oss-120b</span> (resumo no Assistente e no Turnover). Recebe <strong>só apelidos ou totais agregados</strong>; nunca escreve SQL.</div>
               <div><strong style="color:var(--ink-dark);">• Embeddings Locais (fastembed):</strong> <span class="mono">paraphrase-multilingual-mpnet-base-v2</span> dentro do container backend — busca documental 100% local.</div>
               <div><strong style="color:var(--ink-dark);">• MCP e Skills:</strong> <strong>não utilizados em runtime</strong> no produto (decisão intencional para manter superfície determinística e auditável). No <em>desenvolvimento</em>, agentes seguem regras versionadas em <span class="mono">AGENTS.md</span>.</div>
@@ -610,7 +610,7 @@
           <div class="card" style="border-color:rgba(244,63,94,0.35);">
             <div style="display:flex; justify-content:space-between; align-items:center;">
               <span class="pill pill--err">P0 · Imediato</span>
-              <span class="mono" style="font-size:11px; color:var(--ink-dark-muted);">CI Front-end</span>
+              <span class="mono" style="font-size:13px; color:var(--ink-dark-muted);">CI Front-end</span>
             </div>
             <h3 class="card__title">2 testes de integração pós-merge</h3>
             <p class="card__body"><span class="mono">App.routing.test.tsx</span> e <span class="mono">App.assistant.test.tsx</span> falharam após integrar os últimos PRs na <span class="mono">main</span> por alteração nos cabeçalhos de Metas e Visão Geral. Ação: atualizar seletores ARIA.</p>
@@ -619,7 +619,7 @@
           <div class="card">
             <div style="display:flex; justify-content:space-between; align-items:center;">
               <span class="pill pill--warn">P1 · Produção</span>
-              <span class="mono" style="font-size:11px; color:var(--ink-dark-muted);">Banco &amp; Deploy</span>
+              <span class="mono" style="font-size:13px; color:var(--ink-dark-muted);">Banco &amp; Deploy</span>
             </div>
             <h3 class="card__title">Alembic e Deploy Público</h3>
             <p class="card__body">Tabelas hoje sobem no <span class="mono">startup</span> com <span class="mono">ALTER TABLE IF NOT EXISTS</span> (atalho consciente). Para produção contínua: migrações versionadas com Alembic + hospedagem HTTPS pública.</p>
@@ -628,7 +628,7 @@
           <div class="card">
             <div style="display:flex; justify-content:space-between; align-items:center;">
               <span class="pill pill--violet">P2 · LGPD &amp; Regra</span>
-              <span class="mono" style="font-size:11px; color:var(--ink-dark-muted);">Turnover &amp; Spec</span>
+              <span class="mono" style="font-size:13px; color:var(--ink-dark-muted);">Turnover &amp; Spec</span>
             </div>
             <h3 class="card__title">Retenção de desligados e legado</h3>
             <p class="card__body">1) Prazo formal de exclusão de dados de ex-colaboradores ainda não está fechado na spec. 2) Quem foi desativado antes do módulo Turnover fica fora da taxa (a tela avisa quantos são).</p>
@@ -637,7 +637,7 @@
           <div class="card">
             <div style="display:flex; justify-content:space-between; align-items:center;">
               <span class="pill pill--sky">P2 · UX &amp; IA</span>
-              <span class="mono" style="font-size:11px; color:var(--ink-dark-muted);">Relatórios &amp; avaliacao-ia.md</span>
+              <span class="mono" style="font-size:13px; color:var(--ink-dark-muted);">Relatórios &amp; avaliacao-ia.md</span>
             </div>
             <h3 class="card__title">Acabamento de Relatórios e redação IA</h3>
             <p class="card__body">Tela de relatórios ainda precisa de polimento (3 issues abertas). Na avaliação manual da IA (pergunta 9), o modelo juntou dois números numa frase (os cartões mostraram o valor certo); solução: rótulos em <span class="mono">FIELD_LABELS</span>.</p>
@@ -775,7 +775,7 @@
           <div style="display:flex; flex-direction:column; gap:12px;">
             <div class="card card--accent" style="flex:1;">
               <span class="card__kicker">Fluxo: Erro da IA → Regra no AGENTS.md</span>
-              <div style="display:flex; flex-direction:column; gap:10px; font-size:12.5px; color:var(--ink-light-2);">
+              <div style="display:flex; flex-direction:column; gap:10px; font-size:14.5px; color:var(--ink-light-2);">
                 <div>
                   <strong style="color:#fff;">1. Logs esquecidos e queda de cobertura</strong><br/>
                   Agentes deixavam <span class="mono">console.log</span> / <span class="mono">print()</span> e pulavam casos de borda → <span class="mono">7e137cd</span> fixou falha automática nos testes e piso de 90% no assistente.
@@ -850,32 +850,32 @@
           <div class="card card--accent">
             <span class="card__kicker">@AntonioPauloFidel</span>
             <h3 class="card__title">Antonio Paulo</h3>
-            <div class="mono" style="font-size:11px; color:var(--emerald-deep); font-weight:700;">245 commits · 63/65 PRs</div>
-            <p class="card__body" style="font-size:12px;">Arquitetura, Docker, CI, RBAC/Rotinas, Organograma, Docs + pgvector, 9-Box/PDCA, Aceite Metas, Assistente IA (Groq/Redis/Mongo), Presença Admin (API/CSV), Seed e Governança.</p>
+            <div class="mono" style="font-size:13px; color:var(--emerald-deep); font-weight:700;">245 commits · 63/65 PRs</div>
+            <p class="card__body" style="font-size:14px;">Arquitetura, Docker, CI, RBAC/Rotinas, Organograma, Docs + pgvector, 9-Box/PDCA, Aceite Metas, Assistente IA (Groq/Redis/Mongo), Presença Admin (API/CSV), Seed e Governança.</p>
           </div>
           <div class="card">
             <span class="card__kicker">@Euclidespilon-Neto</span>
             <h3 class="card__title">Euclides Neto</h3>
-            <div class="mono" style="font-size:11px; color:var(--emerald-deep); font-weight:700;">68+ commits · PRs #49, #51, #54, #462</div>
-            <p class="card__body" style="font-size:12px;">Planejamento Sprint 2, 360° Likert (US02), sessão/token e Home protegida, POPs 01–02, redesign da Visão Geral, navegação agrupada e painel Aparência (6 paletas + acessibilidade).</p>
+            <div class="mono" style="font-size:13px; color:var(--emerald-deep); font-weight:700;">68+ commits · PRs #49, #51, #54, #462</div>
+            <p class="card__body" style="font-size:14px;">Planejamento Sprint 2, 360° Likert (US02), sessão/token e Home protegida, POPs 01–02, redesign da Visão Geral, navegação agrupada e painel Aparência (6 paletas + acessibilidade).</p>
           </div>
           <div class="card">
             <span class="card__kicker">@GabrielaAraujoReis</span>
             <h3 class="card__title">Gabriela Reis</h3>
-            <div class="mono" style="font-size:11px; color:var(--emerald-deep); font-weight:700;">68 commits · 19 PRs · 17 issues</div>
-            <p class="card__body" style="font-size:12px;">360° obrigatórias, confirmação e anonimato liderados (US09/#50, #77, #81), recuperação de senha, foto de perfil, nova marca (#459), POPs 03–04, embeddings e Presença por grupo (#338).</p>
+            <div class="mono" style="font-size:13px; color:var(--emerald-deep); font-weight:700;">68 commits · 19 PRs · 17 issues</div>
+            <p class="card__body" style="font-size:14px;">360° obrigatórias, confirmação e anonimato liderados (US09/#50, #77, #81), recuperação de senha, foto de perfil, nova marca (#459), POPs 03–04, embeddings e Presença por grupo (#338).</p>
           </div>
           <div class="card">
             <span class="card__kicker">@saviodev0</span>
             <h3 class="card__title">Sávio Junior</h3>
-            <div class="mono" style="font-size:11px; color:var(--emerald-deep); font-weight:700;">64 commits · 47/48 PRs · 19 merges</div>
-            <p class="card__body" style="font-size:12px;">Base React/componentes, 1º Login + proteção 429 (#424), POPs iniciais, Metas/Presença/Home base, Relatórios CSV, Auditoria, Turnover completo com análise IA (#425–437) e revisão de PRs.</p>
+            <div class="mono" style="font-size:13px; color:var(--emerald-deep); font-weight:700;">64 commits · 47/48 PRs · 19 merges</div>
+            <p class="card__body" style="font-size:14px;">Base React/componentes, 1º Login + proteção 429 (#424), POPs iniciais, Metas/Presença/Home base, Relatórios CSV, Auditoria, Turnover completo com análise IA (#425–437) e revisão de PRs.</p>
           </div>
         </div>
 
         <div class="card st3" style="flex:0 0 auto; padding:12px 16px;">
           <span class="card__kicker">Coordenação e Resolução Real de Conflitos</span>
-          <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:14px; font-size:12.5px; color:var(--ink-dark-2);">
+          <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:14px; font-size:14.5px; color:var(--ink-dark-2);">
             <div><strong style="color:var(--ink-dark);">Marca (#459) × Redesign (#462):</strong> ambos alteraram a barra superior; Euclides e Gabriela integraram preservando marca, favicon e link de Relatórios.</div>
             <div><strong style="color:var(--ink-dark);">Conflito de escopo (#291):</strong> Procedimentos internos duplicava Documentação por área; decisão coletiva removeu o módulo e unificou a busca.</div>
             <div><strong style="color:var(--ink-dark);">Recuperação da main (#423):</strong> merge que apagou rota de relatórios foi corrigido no PR #424 acompanhado de teste de regressão.</div>
@@ -964,7 +964,7 @@
     </section>
 
     <!-- ==================== SLIDE 20 · ENCERRAMENTO ==================== -->
-    <section class="slide slide--hero" data-block="Encerramento" data-title="Obrigado — BitStudioLabs">
+    <section class="slide slide--hero" data-block="Encerramento" data-title="Obrigado — BitStudioLabs" data-pitch="true" data-pitch-time="0:25">
       <div class="slide__inner" style="justify-content:center; align-items:center; text-align:center; gap:20px;">
         <div class="st1">
           <svg width="56" height="56" viewBox="0 0 40 40" fill="none" aria-label="Culture OS">
@@ -987,9 +987,9 @@
           <button class="btn btn--ghost" onclick="toggleFeedbackDrawer()">Sugerir Melhoria (O)</button>
         </div>
 
-        <div style="margin-top:16px; font-family:var(--font-mono); font-size:12px; color:var(--ink-light-muted);" class="st4">
+        <div style="margin-top:16px; font-family:var(--font-mono); font-size:14px; color:var(--ink-light-muted);" class="st4">
           Antonio Paulo Pereira Fidel · Euclides Carlos Pilon Neto · Gabriela de Araújo Reis · Sávio Junior<br/>
-          Atalhos: ← → navegar · N roteiro · G mapa · F tela cheia · P PDF · O feedback
+          Atalhos: ← → navegar · G mapa · F tela cheia · P PDF · O feedback
         </div>
       </div>
     </section>
@@ -1008,6 +1008,11 @@
       <span class="hud__section" id="hudSection">Capa</span>
     </div>
 
+    <div class="hud__mode" role="group" aria-label="Modo de apresentação">
+      <button class="hud__mode-btn is-active" id="modeFullBtn" onclick="setDeckMode('full')">Apresentação</button>
+      <button class="hud__mode-btn" id="modePitchBtn" onclick="setDeckMode('pitch')">Pitch</button>
+    </div>
+
     <div class="hud__nav">
       <button class="hud__btn" onclick="prevSlide()" aria-label="Slide anterior" title="Anterior (←)">←</button>
       <span class="hud__counter" id="hudCounter">01 / 20</span>
@@ -1015,31 +1020,14 @@
     </div>
 
     <span class="hud__sep"></span>
-    <span class="hud__timer" id="hudTimer" onclick="resetTimer()" title="Cronômetro (clique para zerar)">00:00</span>
-    <span class="hud__sep"></span>
 
-    <button class="hud__btn" id="btnNotes" onclick="toggleNotes()" title="Roteiro de fala (N)">N</button>
-    <button class="hud__btn" id="btnGrid" onclick="toggleGrid()" title="Mapa dos 20 slides (G)">G</button>
+    <button class="hud__btn" id="btnGrid" onclick="toggleGrid()" title="Mapa dos slides (G)">G</button>
     <button class="hud__btn" onclick="toggleFullscreen()" title="Tela cheia (F)">F</button>
     <button class="hud__btn" onclick="window.print()" title="Exportar PDF (P)">PDF</button>
     <button class="hud__btn" id="btnFeedback" onclick="toggleFeedbackDrawer()" title="Sugerir melhoria (O)">
       Feedback <span class="fb-badge" id="fbCountBadge">0</span>
     </button>
   </nav>
-
-  <!-- ======================================================================
-       PRESENTER NOTES DRAWER (N)
-       ====================================================================== -->
-  <aside class="drawer" id="notesDrawer" aria-label="Roteiro do apresentador">
-    <div class="drawer__head">
-      <div>
-        <div class="card__kicker">Roteiro de Fala (Tecla N)</div>
-        <strong id="notesSlideTitle" style="font-size:14px;">Slide 01</strong>
-      </div>
-      <button class="hud__btn" onclick="toggleNotes()">✕</button>
-    </div>
-    <div class="drawer__body" id="notesContent"></div>
-  </aside>
 
   <!-- ======================================================================
        COLLEAGUE FEEDBACK DRAWER (O) — Compatible with api/feedback.js
@@ -1076,7 +1064,7 @@
         </div>
         <select id="fbSlideSelect" class="fb-input"></select>
         <textarea id="fbMessage" class="fb-input" rows="4" placeholder="Escreva sua sugestão para este slide..."></textarea>
-        <div id="fbStatus" style="font-size:12px; display:none;"></div>
+        <div id="fbStatus" style="font-size:14px; display:none;"></div>
         <div style="display:flex; gap:8px;">
           <button class="btn btn--primary btn--sm" id="fbSubmitBtn" onclick="submitFeedback()" style="flex:1;">Enviar melhoria →</button>
           <button class="btn btn--ghost btn--sm" onclick="copySingleFeedback()">Copiar</button>

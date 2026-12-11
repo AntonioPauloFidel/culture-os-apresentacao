@@ -4,91 +4,93 @@
    ========================================================================== */
 
 const slides = Array.from(document.querySelectorAll('.slide'));
-const TOTAL = slides.length;
-let current = 0;
+let deckMode = 'full'; // 'full' (20 slides) | 'pitch' (7 slides · 5 min)
+let activeIndices = slides.map((_, i) => i);
+let currentPos = 0; // position inside activeIndices
+let current = 0;    // actual index inside slides[]
 
 /* --------------------------------------------------------------------------
-   1. PRESENTER NOTES (Roteiro de Fala — Tecla N)
+   1. NAVIGATION, MODE SWITCHER (APRESENTAÇÃO / PITCH 5 MIN), KEYBOARD & TIMER
    -------------------------------------------------------------------------- */
-const PRESENTER_NOTES = [
-  'Capa (30s): Apresente a BitStudioLabs e a proposta do Culture OS em uma frase: unificar os 4 pilares de gestão de pessoas, 9-Box explicável, Turnover e IA com LGPD nativa. Mostre os números consolidados (413+ commits, 143+ PRs, 816 testes).',
-  '1.1 Problema e Valor (~1 min): Foque na dor concreta — RH e gestores decidindo carreira em planilhas soltas, sem aceite formal nem anonimato real, com risco de LGPD. Destaque que o pitch é curto para ir direto à demo.',
-  'Os 4 Pilares (~1 min): Mostre a equação do Eixo X (60% Metas + 40% 360° − 5 pts por falta injustificada) e Eixo Y (Potencial). Cite que nenhuma nota é caixa-preta.',
-  '1.2 Demo 1/4 (Antonio + Euclides): Clique nas 4 perguntas reais da Juliana Rocha. Mostre o Raio-X LGPD provando que "Camila Nunes" vira "PESSOA_1". Alterne Groq Offline e troque as 6 paletas/modo escuro (PR #462).',
-  '1.2 Demo 2/4 (Antonio + Gabriela + Euclides): Alterne entre RH (Helena) e Gestora (Juliana) para provar a hierarquia. Clique em Lucas Martins para mostrar o alerta roxo de incongruência (< 6 meses). Teste o botão de anonimato 360° (< 2 pares oculto) e marque uma ação do PDCA.',
-  '1.2 Demo 3/4 (Antonio + Sávio + Gabriela): Percorra as 4 abas: (1) Aceite digital de meta, (2) Busca semântica local pgvector + aprovação em 2 níveis, (3) Presença Admin (API GET + CSV), (4) Turnover com análise agregada e payload 0 PII.',
-  '1.2 Caminho de Erro Obrigatório (Sávio + Euclides + Antonio): Demonstre entrada inválida (429 após 5 falhas), autorização (403 RBAC/hierarquia), falha parcial na Visão Geral mantendo sessão e Groq Offline. Mencione o Plano B (vídeo gravado + seed --reset).',
-  '1.3 Rastreabilidade: Mostre como cada funcionalidade aponta para RF/US, PR e evidência de teste. Destaque os 3 itens fora do escopo registrados na spec (Banca de Calibração, Ponto tempo real, Alembic/Deploy).',
-  '1.4 Arquitetura: Clique nas 6 camadas. Responda explicitamente o papel da IA: LLM = Groq (classificação + resumo só com apelidos/agregados), Embeddings = fastembed local, MCP/Skills = não usados em runtime.',
-  '1.5 Qualidade, Segurança e LGPD: Mostre 485/485 testes back, 99% cobertura IA, CI no GitHub Actions, bcrypt + auth_version + 429 HMAC, e os prazos de retenção LGPD (30d MongoDB, 1d login).',
-  '1.6 Limitações e Dívida Técnica: Seja transparente — P0 nos 2 testes pós-merge do front, P1 em Alembic/deploy público, P2 no prazo formal de exclusão de desligados e polimento de relatórios.',
-  '2.1 Evolução das Sprints: Mostre Planejado vs. Entregue com honestidade nos desvios: remoção do módulo Procedimentos (#291), troca de Ollama para Groq (#441) e entrega do Turnover em 10/12.',
-  '2.2 Spec Antes do Código: Mostre os 3 casos reais de Spec v1 → Aprendizado → Spec v2: Assistente IA (Antonio), Desativar → Desligar (Sávio) e Papel fixo → Permissão de grupo na Presença (Gabriela).',
-  '2.3 AGENTS.md Vivo: Mostre os 8 commits reais na raiz e explique como erros da IA viraram regras (ex.: 7e137cd travando console.*/print() e exigindo 90% de cobertura).',
-  '2.4 Quando a IA Errou: Alterne entre os 3 casos reais — Antonio (vazamento de sobrenome 0b3d19fe), Sávio (permissão employees.create removida no PR #348) e Gabriela (diagrama US09 assumindo PostgreSQL).',
-  '2.5 DoD em PRs Reais: Alterne entre PR #441, #424, #338 e #462 mostrando os 5 checks da Definition of Done atendidos com evidência.',
-  '2.6 Divisão do Trabalho: Destaque as entregas individuais dos 4 integrantes e como conflitos reais (Marca #459 × Redesign #462, Procedimentos #291, Build #423) foram resolvidos.',
-  '3.1 & 3.2 Uso Responsável de IA: Explique onde usamos IA e onde NÃO usamos de propósito (fórmulas de negócio, segredos/PII, aprovação final). Mostre os 4 riscos mitigados (dependências, segurança, MIT, vazamento).',
-  '3.3 Domínio Técnico: Destaque os 4 pilares consolidados pela equipe via revisão cruzada de PRs e documentação viva (Arquitetura, Fluxo Principal, Testes e Segurança/LGPD).',
-  'Encerramento: Agradeça à banca, abra para perguntas e deixe o link do repositório visível.'
-];
+function getIndicesForMode(mode) {
+  if (mode === 'pitch') {
+    return slides.map((s, i) => (s.dataset.pitch === 'true' ? i : -1)).filter(i => i >= 0);
+  }
+  return slides.map((_, i) => i);
+}
 
-/* --------------------------------------------------------------------------
-   2. NAVIGATION, HASH, KEYBOARD & TIMER
-   -------------------------------------------------------------------------- */
-function goTo(index) {
-  if (index < 0 || index >= TOTAL) return;
+function setDeckMode(mode, targetPos) {
+  deckMode = mode === 'pitch' ? 'pitch' : 'full';
+  activeIndices = getIndicesForMode(deckMode);
+
+  document.getElementById('modeFullBtn')?.classList.toggle('is-active', deckMode === 'full');
+  document.getElementById('modePitchBtn')?.classList.toggle('is-active', deckMode === 'pitch');
+
+  const gridTitle = document.querySelector('#gridModal h2');
+  if (gridTitle) {
+    gridTitle.textContent = deckMode === 'pitch' ? 'Mapa do Pitch (7 Slides)' : 'Mapa dos 20 Slides';
+  }
+
+  buildGrid();
+
+  if (typeof targetPos === 'number') {
+    goToPos(targetPos);
+  } else {
+    const existingPos = activeIndices.indexOf(current);
+    goToPos(existingPos >= 0 ? existingPos : 0);
+  }
+}
+
+function startMode(mode) {
+  setDeckMode(mode, 1);
+}
+
+function goToPos(pos) {
+  if (pos < 0 || pos >= activeIndices.length) return;
+  currentPos = pos;
+  const actualIndex = activeIndices[pos];
+  current = actualIndex;
+
   slides.forEach((s, i) => {
     s.classList.remove('is-active', 'is-prev');
-    if (i === index) s.classList.add('is-active');
-    else if (i < index) s.classList.add('is-prev');
+    if (i === actualIndex) s.classList.add('is-active');
+    else if (i < actualIndex) s.classList.add('is-prev');
   });
-  current = index;
 
-  const num = String(current + 1).padStart(2, '0');
-  document.getElementById('hudCounter').textContent = `${num} / ${TOTAL}`;
-  document.getElementById('hudSection').textContent = slides[current].dataset.block || 'Slide';
-  document.getElementById('progressFill').style.width = `${((current + 1) / TOTAL) * 100}%`;
+  const total = activeIndices.length;
+  const num = String(currentPos + 1).padStart(2, '0');
+  const tot = String(total).padStart(2, '0');
+  document.getElementById('hudCounter').textContent = `${num} / ${tot}`;
 
-  // Update notes
-  document.getElementById('notesSlideTitle').textContent = `Slide ${num} · ${slides[current].dataset.title || ''}`;
-  document.getElementById('notesContent').textContent = PRESENTER_NOTES[current] || '';
+  const s = slides[actualIndex];
+  document.getElementById('hudSection').textContent =
+    deckMode === 'pitch' ? 'Pitch' : (s.dataset.block || 'Slide');
+
+  document.getElementById('progressFill').style.width = `${((currentPos + 1) / total) * 100}%`;
 
   // Sync feedback slide selector
   const fbSel = document.getElementById('fbSlideSelect');
-  if (fbSel && fbSel.options[current]) fbSel.selectedIndex = current;
+  if (fbSel && fbSel.options[actualIndex]) fbSel.selectedIndex = actualIndex;
   renderFeedbackItems();
   updateGridHighlight();
 
-  history.replaceState(null, '', `#slide-${current + 1}`);
+  history.replaceState(null, '', deckMode === 'pitch' ? `#pitch-${currentPos + 1}` : `#slide-${actualIndex + 1}`);
 }
 
-function nextSlide() { goTo(current + 1); }
-function prevSlide() { goTo(current - 1); }
+function goTo(actualIndex) {
+  const pos = activeIndices.indexOf(actualIndex);
+  if (pos >= 0) {
+    goToPos(pos);
+  } else {
+    setDeckMode('full', actualIndex);
+  }
+}
 
-// Live presentation timer
-let elapsedSec = 0;
-setInterval(() => {
-  elapsedSec++;
-  const m = String(Math.floor(elapsedSec / 60)).padStart(2, '0');
-  const s = String(elapsedSec % 60).padStart(2, '0');
-  const el = document.getElementById('hudTimer');
-  if (el) el.textContent = `${m}:${s}`;
-}, 1000);
-function resetTimer() { elapsedSec = 0; }
+function nextSlide() { goToPos(currentPos + 1); }
+function prevSlide() { goToPos(currentPos - 1); }
 
 // Drawers & Grid
-function toggleNotes() {
-  document.getElementById('fbDrawer').classList.remove('is-open');
-  document.getElementById('btnFeedback').classList.remove('is-on');
-  const d = document.getElementById('notesDrawer');
-  const on = d.classList.toggle('is-open');
-  document.getElementById('btnNotes').classList.toggle('is-on', on);
-}
-
 function toggleFeedbackDrawer() {
-  document.getElementById('notesDrawer').classList.remove('is-open');
-  document.getElementById('btnNotes').classList.remove('is-on');
   const d = document.getElementById('fbDrawer');
   const on = d.classList.toggle('is-open');
   document.getElementById('btnFeedback').classList.toggle('is-on', on);
@@ -108,17 +110,23 @@ function toggleFullscreen() {
 
 function buildGrid() {
   const host = document.getElementById('gridCards');
-  host.innerHTML = slides.map((s, i) => `
-    <button class="grid-thumb" data-idx="${i}" onclick="goTo(${i}); toggleGrid();">
-      <span class="mono" style="font-size:10.5px; color:var(--lime);">${String(i + 1).padStart(2, '0')} · ${s.dataset.block}</span>
-      <strong style="font-size:13.5px; color:#fff;">${s.dataset.title}</strong>
-    </button>
-  `).join('');
+  host.innerHTML = activeIndices.map((actualIdx, pos) => {
+    const s = slides[actualIdx];
+    const tag = deckMode === 'pitch'
+      ? `Pitch ${String(pos + 1).padStart(2, '0')}`
+      : `${String(actualIdx + 1).padStart(2, '0')} · ${s.dataset.block}`;
+    return `
+      <button class="grid-thumb" data-pos="${pos}" onclick="goToPos(${pos}); toggleGrid();">
+        <span class="mono" style="font-size:14px; color:var(--lime);">${tag}</span>
+        <strong style="font-size:16px; color:#fff;">${s.dataset.title}</strong>
+      </button>
+    `;
+  }).join('');
 }
 
 function updateGridHighlight() {
-  document.querySelectorAll('.grid-thumb').forEach((el, i) => {
-    el.classList.toggle('is-current', i === current);
+  document.querySelectorAll('.grid-thumb').forEach((el, pos) => {
+    el.classList.toggle('is-current', pos === currentPos);
   });
 }
 
@@ -131,19 +139,16 @@ window.addEventListener('keydown', (e) => {
   }
   if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); nextSlide(); }
   else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prevSlide(); }
-  else if (e.key === 'Home') { e.preventDefault(); goTo(0); }
-  else if (e.key === 'End') { e.preventDefault(); goTo(TOTAL - 1); }
-  else if (e.key.toLowerCase() === 'n') { e.preventDefault(); toggleNotes(); }
+  else if (e.key === 'Home') { e.preventDefault(); goToPos(0); }
+  else if (e.key === 'End') { e.preventDefault(); goToPos(activeIndices.length - 1); }
   else if (e.key.toLowerCase() === 'g') { e.preventDefault(); toggleGrid(); }
   else if (e.key.toLowerCase() === 'o') { e.preventDefault(); toggleFeedbackDrawer(); }
   else if (e.key.toLowerCase() === 'f') { e.preventDefault(); toggleFullscreen(); }
   else if (e.key.toLowerCase() === 'p') { e.preventDefault(); window.print(); }
   else if (e.key === 'Escape') {
     document.getElementById('gridModal').classList.remove('is-open');
-    document.getElementById('notesDrawer').classList.remove('is-open');
     document.getElementById('fbDrawer').classList.remove('is-open');
     document.getElementById('btnGrid').classList.remove('is-on');
-    document.getElementById('btnNotes').classList.remove('is-on');
     document.getElementById('btnFeedback').classList.remove('is-on');
   }
 });
@@ -317,27 +322,27 @@ function renderNineBox() {
       <div style="display:flex; justify-content:space-between; align-items:flex-start;">
         <div>
           <strong style="font-size:16px;">${p.name}</strong>
-          <div style="font-size:12px; color:var(--sim-muted);">${p.role} · ${p.meses} meses de casa</div>
+          <div style="font-size:14px; color:var(--sim-muted);">${p.role} · ${p.meses} meses de casa</div>
         </div>
         <span class="pill pill--ok">${NB_CELLS[p.cell]}</span>
       </div>
-      ${p.alert ? `<div style="padding:8px 10px; border-radius:9px; background:#f3e8ff; border:1px solid #c084fc; color:#581c87; font-size:12px;"><strong>⚠ Alerta de Incongruência (#248):</strong> Estrela com menos de 6 meses (${p.meses}m). RH notificado no sino.</div>` : ''}
-      <div class="mono" style="font-size:11.5px; padding:10px; border-radius:9px; background:var(--sim-bg); border:1px solid var(--sim-border); line-height:1.6;">
+      ${p.alert ? `<div style="padding:8px 10px; border-radius:9px; background:#f3e8ff; border:1px solid #c084fc; color:#581c87; font-size:14px;"><strong>⚠ Alerta de Incongruência (#248):</strong> Estrela com menos de 6 meses (${p.meses}m). RH notificado no sino.</div>` : ''}
+      <div class="mono" style="font-size:13.5px; padding:10px; border-radius:9px; background:var(--sim-bg); border:1px solid var(--sim-border); line-height:1.6;">
         Eixo X = 0,6×${p.metas} + 0,4×${p.a360} − ${p.faltas * 5} = <strong>${p.x.toFixed(1)}</strong><br/>
         Eixo Y (Potencial) = <strong>${p.y.toFixed(1)}</strong>
       </div>
-      <div style="font-size:12px; padding:8px 10px; border-radius:9px; border:1px solid var(--sim-border);">
+      <div style="font-size:14px; padding:8px 10px; border-radius:9px; border:1px solid var(--sim-border);">
         <strong>Avaliação 360° (Anonimato · PR #50):</strong><br/>
         Gestor (50%): <strong>${p.a360.toFixed(1)}</strong> · Pares (30%): ${peersText}
       </div>
     </div>
     <div style="border-top:1px solid var(--sim-border); padding-top:8px;">
-      <div class="mono" style="font-size:10.5px; color:var(--sim-muted); margin-bottom:6px;">PLANO DE DESENVOLVIMENTO (PDCA · #259)</div>
-      <label style="display:flex; align-items:center; gap:7px; font-size:12px; cursor:pointer; margin-bottom:4px;">
+      <div class="mono" style="font-size:14.5px; color:var(--sim-muted); margin-bottom:6px;">PLANO DE DESENVOLVIMENTO (PDCA · #259)</div>
+      <label style="display:flex; align-items:center; gap:7px; font-size:14px; cursor:pointer; margin-bottom:4px;">
         <input type="checkbox" ${pdcaState.a1 ? 'checked' : ''} onchange="pdcaState.a1=this.checked; renderNineBox();" />
         <span>Concluir revisão de metas com gestor (Prazo: 15/12)</span>
       </label>
-      <label style="display:flex; align-items:center; gap:7px; font-size:12px; cursor:pointer;">
+      <label style="display:flex; align-items:center; gap:7px; font-size:14px; cursor:pointer;">
         <input type="checkbox" ${pdcaState.a2 ? 'checked' : ''} onchange="pdcaState.a2=this.checked; renderNineBox();" />
         <span>Mentoria técnica em arquitetura de testes (Prazo: 20/12)</span>
       </label>
@@ -371,15 +376,15 @@ function setModTab(tab, btn) {
             <strong>Meta de Gabriel Costa · Reduzir regressões no CI</strong>
             <span class="pill ${goalAccepted ? 'pill--ok' : 'pill--warn'}">${goalAccepted ? 'Aceita (Conta no P2)' : 'Aguardando aceite'}</span>
           </div>
-          <p style="font-size:12.5px; color:var(--sim-muted);">Peso: 30% · Meta: 95% de cobertura nas rotas críticas. O valor só entra no cálculo do P2 após aceite digital.</p>
+          <p style="font-size:14.5px; color:var(--sim-muted);">Peso: 30% · Meta: 95% de cobertura nas rotas críticas. O valor só entra no cálculo do P2 após aceite digital.</p>
           <div style="display:flex; gap:8px; margin-top:6px;">
             <button class="btn btn--primary btn--sm" onclick="goalAccepted=true; setModTab('goals');">✓ Assinar Aceite Digital</button>
             <button class="btn btn--ghost btn--sm" style="color:var(--sim-text); border-color:var(--sim-border);" onclick="goalAccepted=false; setModTab('goals');">Simular alteração (reabre aceite)</button>
           </div>
         </div>
         <div class="sim-card">
-          <div class="mono" style="font-size:11px; color:var(--sim-muted);">TRILHA DE AUDITORIA (goal_acceptances)</div>
-          <div class="mono" style="font-size:11.5px; line-height:1.65;">
+          <div class="mono" style="font-size:13px; color:var(--sim-muted);">TRILHA DE AUDITORIA (goal_acceptances)</div>
+          <div class="mono" style="font-size:13.5px; line-height:1.65;">
             • 08/12 10:14 — Meta criada por Marcos Teixeira<br/>
             ${goalAccepted
               ? '• <strong style="color:var(--emerald-deep);">10/12 18:45 — Aceite digital gravado por Gabriel Costa (foto da meta congelada)</strong>'
@@ -398,7 +403,7 @@ function setModTab(tab, btn) {
             <strong>Aprovação em 2 Níveis · "Checklist de Deploy"</strong>
             <span class="pill ${docApprovedStep === 3 ? 'pill--ok' : 'pill--warn'}">${statusLabel}</span>
           </div>
-          <p style="font-size:12.5px; color:var(--sim-muted);">Enviado por Pedro Alves (Tecnologia). Só entra na busca semântica após aprovação de Juliana e Marcos.</p>
+          <p style="font-size:14.5px; color:var(--sim-muted);">Enviado por Pedro Alves (Tecnologia). Só entra na busca semântica após aprovação de Juliana e Marcos.</p>
           <div style="display:flex; gap:8px;">
             <button class="btn btn--primary btn--sm" onclick="docApprovedStep=Math.min(3,docApprovedStep+1); setModTab('docs');">Avançar Aprovação →</button>
             <button class="btn btn--ghost btn--sm" style="color:var(--sim-text); border-color:var(--sim-border);" onclick="docApprovedStep=1; setModTab('docs');">Reiniciar</button>
@@ -406,10 +411,10 @@ function setModTab(tab, btn) {
         </div>
         <div class="sim-card">
           <strong>Pergunte à documentação (100% local · fastembed)</strong>
-          <div class="mono" style="font-size:11.5px; padding:8px; border-radius:8px; background:var(--sim-bg); border:1px solid var(--sim-border);">
+          <div class="mono" style="font-size:13.5px; padding:8px; border-radius:8px; background:var(--sim-bg); border:1px solid var(--sim-border);">
             Busca: "como faço o deploy?" → <strong>${docApprovedStep === 3 ? 'Checklist de Deploy (cos: 0,92)' : 'Nenhum trecho do Checklist (ainda não publicado)'}</strong>
           </div>
-          <div style="font-size:11.5px; color:var(--sim-muted);">A pergunta nunca sai do servidor · Embeddings gerados localmente com <span class="mono">paraphrase-multilingual-mpnet-base-v2</span>.</div>
+          <div style="font-size:13.5px; color:var(--sim-muted);">A pergunta nunca sai do servidor · Embeddings gerados localmente com <span class="mono">paraphrase-multilingual-mpnet-base-v2</span>.</div>
         </div>
       </div>
     `;
@@ -419,15 +424,15 @@ function setModTab(tab, btn) {
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
         <div class="sim-card">
           <strong>Integração por API Externa (GET · 30 min)</strong>
-          <p style="font-size:12.5px; color:var(--sim-muted);">Permissão explícita <span class="mono">attendance_admin.view</span>. Mapeamento de-para de campos e agendador automático a cada 30 minutos.</p>
+          <p style="font-size:14.5px; color:var(--sim-muted);">Permissão explícita <span class="mono">attendance_admin.view</span>. Mapeamento de-para de campos e agendador automático a cada 30 minutos.</p>
           <span class="pill pill--ok">Última sincronização: 0 duplicidades</span>
         </div>
         <div class="sim-card">
           <strong>Importação CSV / XLSX com trava antiduplicidade</strong>
-          <div class="mono" style="font-size:11.5px; padding:8px; border-radius:8px; background:var(--sim-bg); border:1px solid var(--sim-border);">
+          <div class="mono" style="font-size:13.5px; padding:8px; border-radius:8px; background:var(--sim-bg); border:1px solid var(--sim-border);">
             Linhas lidas: 24 · Novas gravadas: 3 · Ignoradas (já existentes): 21
           </div>
-          <div style="font-size:11.5px; color:var(--sim-muted);">Regras de permissão por grupo (#338 · Gabriela) mantendo bloqueio para autoalteração.</div>
+          <div style="font-size:13.5px; color:var(--sim-muted);">Regras de permissão por grupo (#338 · Gabriela) mantendo bloqueio para autoalteração.</div>
         </div>
       </div>
     `;
@@ -442,16 +447,16 @@ function setModTab(tab, btn) {
           </div>
           <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px;">
             <div style="padding:8px; border-radius:8px; background:var(--sim-bg); border:1px solid var(--sim-border);">
-              <div style="font-size:10px; color:var(--sim-muted);">DESLIGAMENTOS</div><strong style="font-size:18px;">7</strong>
+              <div style="font-size:14px; color:var(--sim-muted);">DESLIGAMENTOS</div><strong style="font-size:18px;">7</strong>
             </div>
             <div style="padding:8px; border-radius:8px; background:var(--sim-bg); border:1px solid var(--sim-border);">
-              <div style="font-size:10px; color:var(--sim-muted);">VOLUNTÁRIOS</div><strong style="font-size:18px;">5</strong>
+              <div style="font-size:14px; color:var(--sim-muted);">VOLUNTÁRIOS</div><strong style="font-size:18px;">5</strong>
             </div>
             <div style="padding:8px; border-radius:8px; background:var(--sim-bg); border:1px solid var(--sim-border);">
-              <div style="font-size:10px; color:var(--sim-muted);">EXEMPLO SPEC</div><strong style="font-size:18px;">15,8%</strong>
+              <div style="font-size:14px; color:var(--sim-muted);">EXEMPLO SPEC</div><strong style="font-size:18px;">15,8%</strong>
             </div>
           </div>
-          <div style="font-size:12px; padding:9px; border-radius:8px; background:var(--sim-bg); border:1px solid var(--sim-border);">
+          <div style="font-size:14px; padding:9px; border-radius:8px; background:var(--sim-bg); border:1px solid var(--sim-border);">
             ${turnoverGroqOn
               ? '<strong>Resumo Groq (apoio ao RH):</strong> Concentração de saídas voluntárias em Comercial e Tecnologia ligadas a proposta salarial e crescimento.'
               : '<strong>Fallback do Servidor (sem IA):</strong> Principais motivos registrados: Proposta externa (3), Alinhamento de carreira (2). Áreas: Comercial (3), Tecnologia (2).'}
@@ -459,7 +464,7 @@ function setModTab(tab, btn) {
         </div>
         <div class="code-box">
           <div class="code-box__head"><span>Payload enviado ao Groq · test_turnover_analysis.py</span><span style="color:var(--lime);">0 PII</span></div>
-          <pre style="font-size:11px;">{
+          <pre style="font-size:13px;">{
   "total_desligamentos": 7,
   "por_tipo": { "voluntario": 5, "involuntario": 2 },
   "por_area": { "Comercial": 3, "Tecnologia": 2, "RH": 2 }
@@ -493,12 +498,12 @@ function setErrDemo(mode, btn) {
     body.innerHTML = `
       <div class="sim-card">
         <strong>Simulador de tentativas inválidas</strong>
-        <p style="font-size:12.5px; color:var(--sim-muted);">Após 5 falhas no mesmo e-mail (ou 20 por IP), a 6ª tentativa é bloqueada com <strong>HTTP 429</strong> — mesmo digitando a senha certa.</p>
+        <p style="font-size:14.5px; color:var(--sim-muted);">Após 5 falhas no mesmo e-mail (ou 20 por IP), a 6ª tentativa é bloqueada com <strong>HTTP 429</strong> — mesmo digitando a senha certa.</p>
         <div style="display:flex; gap:8px;">
           <button class="btn btn--primary btn--sm" onclick="loginAttempts++; setErrDemo('429');">Enviar tentativa #${loginAttempts + 1}</button>
           <button class="btn btn--ghost btn--sm" style="color:var(--sim-text); border-color:var(--sim-border);" onclick="loginAttempts=0; setErrDemo('429');">Resetar</button>
         </div>
-        <div style="font-size:12.5px; padding:10px; border-radius:8px; background:${locked ? '#feeceb' : 'var(--sim-bg)'}; color:${locked ? '#b42318' : 'var(--sim-text)'}; border:1px solid var(--sim-border);">
+        <div style="font-size:14.5px; padding:10px; border-radius:8px; background:${locked ? '#feeceb' : 'var(--sim-bg)'}; color:${locked ? '#b42318' : 'var(--sim-text)'}; border:1px solid var(--sim-border);">
           ${locked
             ? '<strong>HTTP 429 Too Many Requests:</strong> Muitas tentativas seguidas. Aguarde antes de tentar novamente (registro HMAC expira em 1 dia).'
             : loginAttempts === 0
@@ -519,8 +524,8 @@ Armazenamento: HMAC do e-mail/IP · retenção automática de 1 dia</pre>
     body.innerHTML = `
       <div class="sim-card">
         <strong>Bloqueio duplo: RBAC + Organograma</strong>
-        <p style="font-size:12.5px; color:var(--sim-muted);">Esconder um botão no React é só conforto visual. A API valida <span class="mono">require_permission</span> e <span class="mono">ensure_can_assign_goal</span> em toda rota.</p>
-        <div style="padding:10px; border-radius:8px; background:#feeceb; color:#b42318; font-size:12px;">
+        <p style="font-size:14.5px; color:var(--sim-muted);">Esconder um botão no React é só conforto visual. A API valida <span class="mono">require_permission</span> e <span class="mono">ensure_can_assign_goal</span> em toda rota.</p>
+        <div style="padding:10px; border-radius:8px; background:#feeceb; color:#b42318; font-size:14px;">
           <strong>HTTP 403:</strong> "Você só pode cadastrar metas para subordinados da sua equipe."
         </div>
       </div>
@@ -539,8 +544,8 @@ def create_goal(
     body.innerHTML = `
       <div class="sim-card">
         <strong>Sessão preservada + Recuperação por consulta</strong>
-        <p style="font-size:12.5px; color:var(--sim-muted);">O gestor distingue uma consulta indisponível de um painel sem pendências — sem perder a autenticação nem os outros indicadores.</p>
-        <div style="padding:10px; border-radius:8px; background:#fff4db; color:#92400e; font-size:12px;">
+        <p style="font-size:14.5px; color:var(--sim-muted);">O gestor distingue uma consulta indisponível de um painel sem pendências — sem perder a autenticação nem os outros indicadores.</p>
+        <div style="padding:10px; border-radius:8px; background:#fff4db; color:#92400e; font-size:14px;">
           <strong>⚠ Falha ao carregar Metas.</strong> Demais indicadores (Presença, 360° e 9-Box) permanecem visíveis. Botão <strong>Tentar novamente</strong> recupera o card.
         </div>
       </div>
@@ -557,8 +562,8 @@ def create_goal(
     body.innerHTML = `
       <div class="sim-card">
         <strong>Resiliência sem quebrar o sistema</strong>
-        <p style="font-size:12.5px; color:var(--sim-muted);">Se a chave <span class="mono">GROQ_API_KEY</span> estiver ausente, com rate limit estourado ou sem internet:</p>
-        <div style="padding:10px; border-radius:8px; background:#ecfdf5; color:#065f46; font-size:12px;">
+        <p style="font-size:14.5px; color:var(--sim-muted);">Se a chave <span class="mono">GROQ_API_KEY</span> estiver ausente, com rate limit estourado ou sem internet:</p>
+        <div style="padding:10px; border-radius:8px; background:#ecfdf5; color:#065f46; font-size:14px;">
           • <strong>Assistente IA:</strong> exibe aviso claro e entrega os cartões com os indicadores reais do PostgreSQL.<br/>
           • <strong>Turnover:</strong> servidor monta a análise estatística local com os mesmos números.
         </div>
@@ -765,11 +770,11 @@ function setDodPr(id, btn) {
       <span class="card__kicker">${pr.meta}</span>
       <h3 class="card__title">${pr.title}</h3>
       <p class="card__body">${pr.author}</p>
-      <div class="mono" style="font-size:12px; color:var(--lime); margin-top:auto;">${pr.stats}</div>
+      <div class="mono" style="font-size:14px; color:var(--lime); margin-top:auto;">${pr.stats}</div>
     </div>
     <div class="card">
       <span class="card__kicker">Checklist da Definition of Done (5/5)</span>
-      <div style="display:flex; flex-direction:column; gap:8px; font-size:12.5px; color:var(--ink-light-2);">
+      <div style="display:flex; flex-direction:column; gap:8px; font-size:14.5px; color:var(--ink-light-2);">
         ${pr.checks.map(c => `<div style="display:flex; gap:8px;"><span style="color:var(--lime); font-weight:800;">✓</span><span>${c}</span></div>`).join('')}
       </div>
     </div>
@@ -881,7 +886,7 @@ function setFbFilter(mode) {
 
 async function loadFeedbackList(force) {
   const c = document.getElementById('fbListContainer');
-  if (force && c) c.innerHTML = '<div style="font-size:12px; color:var(--ink-light-muted);">Carregando sugestões do GitHub...</div>';
+  if (force && c) c.innerHTML = '<div style="font-size:14px; color:var(--ink-light-muted);">Carregando sugestões do GitHub...</div>';
   try {
     const res = await fetch(`https://api.github.com/repos/${FB_REPO}/issues?labels=feedback&state=all&per_page=50`, {
       headers: { Accept: 'application/vnd.github+json' }
@@ -929,13 +934,13 @@ function renderFeedbackItems() {
   }
   c.innerHTML = filtered.map(item => `
     <div class="fb-item">
-      <div style="display:flex; justify-content:space-between; align-items:center; font-family:var(--font-mono); font-size:10.5px; color:var(--ink-light-muted);">
+      <div style="display:flex; justify-content:space-between; align-items:center; font-family:var(--font-mono); font-size:14.5px; color:var(--ink-light-muted);">
         <span>${escapeHtml(item.id)} · ${escapeHtml(item.date)}</span>
         <span class="pill ${item.cls}">${escapeHtml(item.badge)}</span>
       </div>
-      <strong style="font-size:13px; color:var(--lime);">${escapeHtml(item.title)}</strong>
-      <div style="font-size:12px; color:var(--ink-light-2); white-space:pre-line;">${escapeHtml(item.text.slice(0, 320))}</div>
-      <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener" style="font-family:var(--font-mono); font-size:11px; color:var(--emerald); text-decoration:none;">Abrir no GitHub ↗</a>
+      <strong style="font-size:14.5px; color:var(--lime);">${escapeHtml(item.title)}</strong>
+      <div style="font-size:14px; color:var(--ink-light-2); white-space:pre-line;">${escapeHtml(item.text.slice(0, 320))}</div>
+      <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener" style="font-family:var(--font-mono); font-size:13px; color:var(--emerald); text-decoration:none;">Abrir no GitHub ↗</a>
     </div>
   `).join('');
 }
@@ -962,5 +967,12 @@ setAiErrCase('antonio');
 setDodPr('441');
 loadFeedbackList(false);
 
-const hashMatch = location.hash.match(/^#slide-(\d+)$/);
-goTo(hashMatch ? Math.min(TOTAL - 1, Math.max(0, parseInt(hashMatch[1], 10) - 1)) : 0);
+const pitchHash = location.hash.match(/^#pitch-(\d+)$/);
+const slideHash = location.hash.match(/^#slide-(\d+)$/);
+if (pitchHash) {
+  setDeckMode('pitch', Math.max(0, parseInt(pitchHash[1], 10) - 1));
+} else if (slideHash) {
+  setDeckMode('full', Math.min(slides.length - 1, Math.max(0, parseInt(slideHash[1], 10) - 1)));
+} else {
+  setDeckMode('full', 0);
+}
